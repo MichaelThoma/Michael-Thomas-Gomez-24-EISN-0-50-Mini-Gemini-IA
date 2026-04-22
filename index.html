@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mini Gemini AI — Cyberpunk Master</title>
+
+  <!-- Fuentes -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+
+  <!-- Iconos -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- Prism.js (resaltado de codigo) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-javascript.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-python.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-csharp.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-sql.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-css.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-bash.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-json.min.js"></script>
+
+  <!-- Marked (Markdown a HTML) -->
+<script src="https://cdn.jsdelivr.net/npm/marked@4/marked.min.js"></script>
+
+  <!-- Chart.js + Plugin Datalabels -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.2.0/dist/chartjs-plugin-datalabels.min.js"></script>
+
+  <!-- Estilos propios -->
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+  <!-- ======= FONDOS ANIMADOS ======= -->
+  <div class="bg-effects">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+  <div class="bg-grid"></div>
+  <div class="scan-line"></div>
+
+  <!-- ======= HEADER ======= -->
+  <header>
+    <button class="hamburger" id="btnHamburger" aria-label="Abrir historial">
+      <i class="fa-solid fa-bars"></i>
+    </button>
+    <div class="logo">GEMINI CP</div>
+    <div class="header-center">
+      <div class="model-badge" id="modelBadge">
+        <span class="dot"></span>
+        <span id="modelName">Cargando modelo...</span>
+      </div>
+    </div>
+    <div class="header-right">
+      <button class="btn-voice-toggle" id="btnVoice" aria-label="Activar narrador de voz" title="Narrador de voz">
+        <i class="fa-solid fa-volume-xmark"></i>
+      </button>
+    </div>
+  </header>
+
+  <!-- ======= SIDEBAR ======= -->
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <h2>HISTORIAL</h2>
+      <button class="sidebar-close" id="btnCloseSidebar" aria-label="Cerrar historial">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+    <div class="sidebar-sessions" id="sessionsList"></div>
+    <div class="sidebar-footer">
+      <button class="btn-clear-all" id="btnClearAll">
+        <i class="fa-solid fa-trash"></i> Eliminar todo el historial
+      </button>
+    </div>
+  </aside>
+
+  <!-- ======= AREA DE CHAT ======= -->
+  <main id="chatMain">
+    <div class="chat-container" id="chatContainer">
+      <div class="welcome-screen" id="welcomeScreen">
+        <div class="welcome-icon"><i class="fa-solid fa-bolt"></i></div>
+        <h1>Mini Gemini AI</h1>
+        <p>Asistente cyberpunk de productividad avanzada. Analiza codigo, genera reportes, crea graficos y mucho mas.</p>
+        <div class="welcome-chips">
+          <button class="chip" data-prompt="Genera un reporte ejecutivo de KPIs de un SaaS con tabla y grafico de barras usando el formato <<<CHART:bar|KPIs del Trimestre>>>">Reporte KPIs</button>
+          <button class="chip" data-prompt="Analiza este codigo y encuentra errores:\n\nfunction sum(a, b) {\n  return a - b;\n}\n\nconsole.log(sum(3, 5));">Analizar codigo</button>
+          <button class="chip" data-prompt="Escribe un cuento cyberpunk de 300 palabras sobre una IA que descubre emociones">Cuento cyberpunk</button>
+          <button class="chip" data-prompt="Crea un grafico de pastel con datos de participacion de mercado usando el formato:\n<<<CHART:pie|Participacion de Mercado>>>\n<<<DATA:{&quot;labels&quot;:[&quot;Empresa A&quot;,&quot;Empresa B&quot;,&quot;Empresa C&quot;,&quot;Otras&quot;],&quot;datasets&quot;:[{&quot;label&quot;:&quot;Market Share&quot;,&quot;data&quot;:[35,25,20,20],&quot;backgroundColor&quot;:[&quot;#00ffcc&quot;,&quot;#ff9d00&quot;,&quot;#ff00aa&quot;,&quot;#fff380&quot;]}]}>>>">Grafico de mercado</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- ======= BARRA DE ENTRADA ======= -->
+  <div class="input-zone">
+    <div class="file-preview-bar" id="filePreviewBar"></div>
+    <div class="input-wrapper">
+      <button class="btn-new-chat" id="btnNewChat" title="Nuevo chat">
+        <i class="fa-solid fa-plus"></i>
+      </button>
+      <div class="input-actions">
+        <button id="btnAttach" title="Adjuntar archivos">
+          <i class="fa-solid fa-paperclip"></i>
+        </button>
+        <button id="btnMic" title="Dictar con voz">
+          <i class="fa-solid fa-microphone"></i>
+        </button>
+      </div>
+      <input type="file" id="fileInput" multiple accept=".pdf,.txt,.csv,.xlsx,.xls,.sql,.json,.js,.py,.cs,.html,.css,.md,.xml,.log">
+      <textarea id="chatInput" rows="1" placeholder="Escribe tu prompt aqui..." aria-label="Campo de texto del chat"></textarea>
+      <button class="btn-send" id="btnSend" title="Enviar mensaje">
+        <i class="fa-solid fa-paper-plane"></i>
+      </button>
+    </div>
+  </div>
+
+  <!-- ======= MODAL PRO (API KEY) ======= -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal-box">
+      <button class="modal-close" id="modalClose">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <h2>CONFIGURAR API KEY</h2>
+      <p>Todos los modelos agotaron la cuota o requieren acceso Pro. Ingresa una nueva API Key de Google AI Studio para continuar.</p>
+      <label for="modalApiKey">API KEY DE GEMINI</label>
+      <input type="password" id="modalApiKey" placeholder="AIzaSy..." autocomplete="off">
+      <div class="modal-actions">
+        <button class="btn-modal-cancel" id="modalCancel">Cancelar</button>
+        <button class="btn-modal-save" id="modalSave">Guardar y Continuar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======= TOASTS ======= -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- Logica principal -->
+  <script type="module" src="/main.js"></script>
+</body>
+</html>
